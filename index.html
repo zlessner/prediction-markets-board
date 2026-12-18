@@ -56,22 +56,34 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 </head>
 <body>
 <main>
-  <p class="kicker">Prediction Markets Board</p>
-  <h1>One question, several prices</h1>
-  <p class="lede">The same events trade on several US prediction-market venues at once, and they don't
-  always agree. This board lines them up side by side: the 2028 race on Kalshi and Polymarket, and this
-  week's sports across <span id="n-venues"></span> venues, all net of each venue's fees.</p>
+  <h1>Prediction Markets Board</h1>
+  <p class="lede">This week's sports lines across <span id="n-venues"></span> venues, net of each venue's fees, plus the 2028 race.
+  Snapshot: sports <span id="t-scan"></span>, politics <span id="t-pol"></span> UTC.</p>
 
   <div class="stats">
-    <div class="stat"><b id="s-quotes"></b><span>live prices pulled</span></div>
-    <div class="stat"><b id="s-matched"></b><span>sports events matched across venues</span></div>
-    <div class="stat"><b id="s-arbs"></b><span>risk-free two-venue locks found</span></div>
+    <div class="stat"><b id="s-quotes"></b><span>prices pulled</span></div>
+    <div class="stat"><b id="s-matched"></b><span>events matched across venues</span></div>
+    <div class="stat"><b id="s-arbs"></b><span>two-venue locks</span></div>
   </div>
 
-  <h2>The 2028 race, two markets</h2>
-  <p>Kalshi and Polymarket price the same candidates independently. Each row is one candidate: the
-  green dot is Kalshi's midpoint probability, the blue dot Polymarket's. Long bars are where the two
-  markets disagree most. Hover a row for the bid, ask and what a share actually costs after fees.</p>
+  <h2>Odds by venue</h2>
+  <div class="card">
+    <p class="sub">Net-of-fee price (&cent;) for the first-listed side. Cheapest venue highlighted.</p>
+    <div class="chips" id="sport-chips" role="group" aria-label="Sport"></div>
+    <div class="chips" id="line-chips" role="group" aria-label="Line"></div>
+    <div class="tablewrap"><table id="grid"></table></div>
+  </div>
+
+  <h2>Lock check</h2>
+  <div class="card">
+    <h3>Cheapest cost to buy both sides</h3>
+    <p class="sub">Best price per side across venues, net of fees. Under 100&cent; is a lock.</p>
+    <div id="hist"></div>
+    <p class="sub">Rejected candidates, by check:</p>
+    <ul class="note" id="checks"></ul>
+  </div>
+
+  <h2>Also tracked: 2028 race, Kalshi vs Polymarket</h2>
   <div class="card">
     <div class="chips" id="q-chips" role="group" aria-label="Question"></div>
     <div class="legend"><span><i style="background:var(--kalshi)"></i>Kalshi</span><span><i style="background:var(--poly)"></i>Polymarket</span></div>
@@ -79,37 +91,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
     <p class="note" id="pol-note"></p>
   </div>
 
-  <h2>Is there free money?</h2>
-  <p>A two-outcome market is "locked" if you can buy both sides, at the best price on any venue, for under
-  $1 after fees: one side must pay $1. The chart counts the matched sports markets by that cost. Almost all
-  sit at or above $1. The few that dip below it each fail a check the scanner runs before calling anything
-  a lock. Across everything it scanned (crypto included), here is why each candidate was rejected:</p>
-  <ul class="note" id="checks"></ul>
-  <div class="card">
-    <h3>Cheapest cost to buy both sides of a market</h3>
-    <p class="sub">Best price per side across all venues, net of fees, in cents. Under 100 would be a lock.</p>
-    <div id="hist"></div>
-  </div>
-
-  <h2>Odds by venue</h2>
-  <p>Net-of-fee price, in cents, to buy the first-listed side on each venue. The cheapest venue is
-  highlighted.</p>
-  <div class="card">
-    <div class="chips" id="sport-chips" role="group" aria-label="Sport"></div>
-    <div class="chips" id="line-chips" role="group" aria-label="Line"></div>
-    <div class="tablewrap"><table id="grid"></table></div>
-  </div>
-
-  <h2>How it works</h2>
-  <p>A Node.js scanner pulls each venue's public market data (Kalshi, Polymarket, Polymarket US, Gemini,
-  ProphetX, Novig, SX Bet and others), normalizes every market to a canonical key (sport, teams, line,
-  date), matches the same market across venues and prices each side net of that venue's fee model. Only
-  fetched prices are used; nothing is estimated or filled in. The politics questions are mapped by hand,
-  since venues word them differently, and candidates are joined by name.</p>
-  <p class="note">PredictIt is also wired into the scanner, but it now blocks automated requests, so it is
-  not shown. This page is a snapshot, not a live feed: sports prices from <span id="t-scan"></span>,
-  politics from <span id="t-pol"></span> (UTC).</p>
-  <footer>Prediction Markets Board · Not investment advice · <a href="https://github.com/zlessner">Zack Lessner</a></footer>
+  <footer>Public market data only (Kalshi, Polymarket, Polymarket US, Gemini, ProphetX, Novig, SX Bet and others), matched on a canonical key and priced net of each venue's fee model. Not investment advice · <a href="https://github.com/zlessner">Zack Lessner</a></footer>
 </main>
 <div class="tip" id="tip"></div>
 
